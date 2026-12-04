@@ -1542,9 +1542,6 @@ function updateParentCatDisplay() {
 
 // === TELEGRAM NOTIFICATION ===
 async function sendTelegramNotification(txn, wallet) {
-    const botToken = '8785673510:AAE38yQmsY3NglAmsUdlW9maYC8fmVM6B7w';
-    const chatId = '-5124834913';
-    if (!botToken || !chatId) return;
 
     const isIncome = txn.type === 'income';
     const sign = isIncome ? '+' : '-';
@@ -1590,10 +1587,10 @@ async function sendTelegramNotification(txn, wallet) {
     if (txId) msg += '\n#id_' + txId;
     
     try {
-        const res = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
+        const res = await fetch('/api/tg', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ chat_id: chatId, text: msg })
+            body: JSON.stringify({ text: msg })
         });
         if (!res.ok) {
             const errBody = await res.json().catch(() => ({}));
